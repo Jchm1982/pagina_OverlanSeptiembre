@@ -134,7 +134,6 @@ body{
 
 
 
-
 /*ends nav bar*/
 
 
@@ -374,6 +373,40 @@ font-weight:300; */
 
 /* fin nuestra gente*/
 
+/* Triangulo de exito*/
+
+/* === Contenedor principal === */
+.trExito {
+  width: 100%;
+  height: clamp(360px, 50vw, 720px); /* Más alto y responsivo */
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  background-color: transparent; /* Muestra el fondo de la página */
+  background-attachment: fixed;
+}
+
+/* === Imagen transparente centrada === */
+.imgTriangulo {
+  height: 100%;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;   /* Se adapta sin deformarse */
+  object-position: center;
+  display: block;
+}
+
+/* FIN Triangulo de exito*/
+
+.fondoTriangulo{
+background: linear-gradient(135deg, rgba(0,70,130,0.2) 40%, rgba(255,130,0,0.5) 100%);
+}
+
+
+
 /*valores2*/
 .tituloValores2{
    text-transform: uppercase;
@@ -392,7 +425,10 @@ font-weight:300; */
 }
 .valores2content{
    /* border: 1px solid black; */
-   margin-top: 0;
+   margin-top: 30px;
+   margin-bottom:50px;
+   
+   
 }
 
 .tituloCompromiso,.tituloExperiencia,.tituloServicio{
@@ -614,12 +650,24 @@ font-weight:300; */
    height: 100%;
    z-index: 1;
    opacity: 0.2;
-   background-image: url(../img/fondo_rutas2.png);
+   background-image: url(../img/mapa_mexico.webp);
    background-repeat: no-repeat;
    background-position: 50% 0;
    background-size: cover;
 }
 /* ends rutas */
+
+/*Nuestros clientes*/
+.titleNuestrosClientes{
+   text-transform: uppercase;
+   font-family: var(--fuenteUno);
+   font-weight:700;
+   font-size: 30px;
+   padding-top: 50px;
+   padding-bottom: 50px;
+}
+/*end nuestros clientes*/
+
 
 /* equipo */
 #equipo{
@@ -628,6 +676,67 @@ font-weight:300; */
 background-image: radial-gradient(white,rgb(67,109,245));
 }
 /* ends equipo */
+
+/*CARRUSEL CLIENTES*/
+.logo-carousel {
+  position: relative;
+  overflow: hidden;
+  width: 100%;
+  background: #fff;      /* cambia si necesitas */
+  padding: 16px 0;       /* respiración vertical */
+}
+
+.logo-track {
+  display: flex;
+  align-items: center;
+  gap: 48px;             /* separación entre logos */
+  width: max-content;    /* ancho según contenido */
+  animation: scroll-x 25s linear infinite; /* velocidad del loop */
+}
+
+/* Pausar al pasar el mouse (opcional) */
+.logo-carousel:hover .logo-track { animation-play-state: paused; }
+
+/* Cada logo ocupa una “caja” del mismo alto, y el img se adapta */
+.logo-item {
+  flex: 0 0 auto;
+  width: 140px;          /* ancho fijo visual uniforme */
+  height: 60px;          /* ALTO UNIFORME: todos “mismo tamaño visual” */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  filter: grayscale(100%);     /* opcional: estilo monocromo */
+  opacity: 0.85;               /* opcional */
+  transition: opacity .2s ease, filter .2s ease, transform .2s ease;
+}
+.logo-item:hover { 
+  filter: none; 
+  opacity: 1; 
+  transform: scale(1.03);
+}
+
+.logo-item img {
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;    /* respeta proporciones */
+}
+
+/* Animación continua hacia la izquierda */
+@keyframes scroll-x {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); } /* -50% porque duplicamos el carril */
+}
+
+/* Responsivo rápido */
+@media (max-width: 768px) {
+  .logo-item { width: 110px; height: 48px; gap: 32px; }
+  .logo-track { gap: 32px; }
+}
+
+/*END CLIENTES */
+
 
 /* contacto */
 .textContactor{
@@ -650,7 +759,7 @@ background-image: radial-gradient(white,rgb(67,109,245));
    width: auto;
    color: white;
    
-   padding: 0;
+   padding: 1px;
    
 }
 
